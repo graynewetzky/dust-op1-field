@@ -1,0 +1,48 @@
+{
+  "about": "DUST: a vintage-sampler character effect in the unit's own effect lists (a sound's, shift and T3; the master's, on the mixer), riding on the unit's delay. Each side goes through a cubic soft clipper, an input low-pass, a sample clock at the character's rate with a quantiser of its word length (round to nearest), a reconstruction (stairs or lines), an output low-pass (2-pole state-variable) and a DC high-pass, then is mixed with the untouched input. Characters (dark blue): SP-12 (26.04 kHz, 12-bit, aliasing and stairs), S950 (22.05 kHz, 12-bit, dark and smooth), MPC60 (40 kHz, 12-bit non-linear), ASR (29.76 kHz, 16-bit), BASEMENT (18 kHz, 10-bit, dark, the most drive). Drive (tan, 0 to 100 %, the level after the clipper follows), filter (white, 0 to 100 within the character's range), mix (orange, 0 to 100 %; at 0 the sound passes bit for bit). The four values are kept by the unit with the sound or the master. Holding Help on the page shows the Help sheet. Switched off, it fades to dry in 10 ms (tails). 512 bytes of working memory per place. It changes no place of the firmware and needs the base, release 0.31 (base 49).",
+  "name": "dust",
+  "version": 2,
+  "interface": 1,
+  "build": "build_dust",
+  "sources": [
+    "src/dust.cpp",
+    "src/dust_card.s"
+  ],
+  "works_with": [],
+  "serves": [],
+  "exports": [],
+  "pictures": [],
+  "card": {
+    "level": 10,
+    "frame": "dust_frame",
+    "pick": null,
+    "pictures": false,
+    "input": "dust_input",
+    "asks": [
+      {
+        "kind": "effect",
+        "name": "dust",
+        "rides": "delay",
+        "mono": false,
+        "tails": true,
+        "wagons": true,
+        "cycles": 70000,
+        "state_bytes": 512,
+        "state_align": 32,
+        "process": "dust_process",
+        "reset": "dust_reset",
+        "shown": "dust_shown",
+        "params": [
+          { "name": "character", "low": 0, "high": 4, "start": 0 },
+          { "name": "drive", "low": 0, "high": 100, "start": 35 },
+          { "name": "filter", "low": 0, "high": 100, "start": 60 },
+          { "name": "mix", "low": 0, "high": 100, "start": 100 }
+        ]
+      }
+    ]
+  },
+  "marks": [],
+  "named": true,
+  "sum": true,
+  "path": null
+}
